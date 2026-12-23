@@ -29,6 +29,8 @@ Per-organization email toggles. Turning one off stops that email for everyone in
 | Team invite | An invite you sent is accepted |
 | Usage alert | You cross a MAD threshold |
 
+Admin notifications go to the billing email, or to the owner's email if the billing email is empty. To send them to more people, add a maximum of 10 addresses under **Additional email addresses**. These addresses receive feature request, support ticket, flag, and usage emails. Only an admin can change the list.
+
 ### Attestation failure-rate alert
 
 Set a failure-rate threshold and Grantiva emails you when your attestation failure rate over the last hour exceeds it. The check runs every 15 minutes, only fires above a minimum attestation volume so a handful of requests can't trip it, and has a **4-hour cooldown** between alerts for the same organization.
