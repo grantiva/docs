@@ -132,7 +132,8 @@ GET /api/v1/org/notification-preferences
   "ticketUserReply": true,
   "flagToggle": true,
   "teamInvite": true,
-  "usageAlert": true
+  "usageAlert": true,
+  "additionalEmails": ["support@example.com"]
 }
 ```
 
@@ -157,6 +158,9 @@ Partial update — only fields present in the body are modified.
 | `flagToggle` | boolean | Notify when a feature flag is toggled |
 | `teamInvite` | boolean | Notify the inviter when an invite is accepted |
 | `usageAlert` | boolean | Notify on usage/quota alerts |
+| `additionalEmails` | string[] | More addresses that receive admin notifications, 10 maximum. The new list replaces the old list. Send `[]` to remove all the addresses |
+
+Feature request, support ticket, flag, and usage emails go to the primary address and to each address in `additionalEmails`. The primary address is the organization's billing email. If the billing email is empty, the primary address is the owner's email.
 
 **Response** — `200 OK` — the full updated preferences object.
 
@@ -165,6 +169,7 @@ Partial update — only fields present in the body are modified.
 | Status | Meaning |
 |--------|---------|
 | 400 | `featureVoteThresholdCount` outside 1–10000 |
+| 400 | `additionalEmails` contains an address that is not valid, or more than 10 addresses |
 
 ---
 
